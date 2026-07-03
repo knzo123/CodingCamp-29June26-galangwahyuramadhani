@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To-Do List Life Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header with Theme Toggle -->
+        <header class="header">
+            <button id="themeToggle" class="theme-btn" title="Toggle Dark/Light Mode">🌙</button>
+        </header>
+
+        <!-- Greeting Section -->
+        <section class="greeting-section">
+            <div class="greeting-content">
+                <p id="greetingText" class="greeting-text">Halo</p>
+                <h1 id="greeting">Galang Wahyu Ramadhani</h1>
+                <p id="datetime"></p>
+                <div class="name-input-group">
+                    <input type="text" id="userName" placeholder="Edit your name" maxlength="50">
+                    <button id="saveName" class="btn-primary">Update</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Main Dashboard Grid -->
+        <div class="dashboard-grid">
+            <!-- Focus Timer Section -->
+            <section class="card timer-section">
+                <h2><i class="fas fa-hourglass-end"></i> Focus Timer</h2>
+                <div class="timer-display">
+                    <span id="timerDisplay">25:00</span>
+                </div>
+                <div class="timer-controls">
+                    <button id="startTimer" class="btn-primary"><i class="fas fa-play"></i> <span id="startBtnText">Start</span></button>
+                    <button id="stopTimer" class="btn-secondary"><i class="fas fa-pause"></i> Stop</button>
+                    <button id="resetTimer" class="btn-secondary"><i class="fas fa-redo"></i> Reset</button>
+                </div>
+                <div class="timer-settings">
+                    <label for="timerMinutes"><i class="fas fa-cog"></i> Timer (minutes):</label>
+                    <input type="number" id="timerMinutes" min="1" max="60" value="25">
+                    <button id="applyTimer" class="btn-secondary"><i class="fas fa-check"></i> Apply</button>
+                </div>
+            </section>
+
+            <!-- To-Do List Section -->
+            <section class="card todo-section">
+                <h2><i class="fas fa-check-square"></i> To-Do List</h2>
+                <div class="todo-input-group">
+                    <input type="text" id="todoInput" placeholder="Add a new task..." maxlength="100">
+                    <button id="addTodo" class="btn-primary"><i class="fas fa-plus"></i> Add</button>
+                </div>
+                <div class="todo-filters">
+                    <button class="filter-btn active" data-filter="all"><i class="fas fa-list"></i> All</button>
+                    <button class="filter-btn" data-filter="active"><i class="fas fa-circle"></i> Active</button>
+                    <button class="filter-btn" data-filter="completed"><i class="fas fa-check-circle"></i> Completed</button>
+                </div>
+                <ul id="todoList" class="todo-list"></ul>
+                <p id="emptyMessage" class="empty-message">No tasks yet. Add one to get started!</p>
+            </section>
+
+            <!-- Quick Links Section -->
+            <section class="card links-section">
+                <h2><i class="fas fa-link"></i> Quick Links</h2>
+                <div class="link-input-group">
+                    <input type="text" id="linkTitle" placeholder="Link title" maxlength="20">
+                    <input type="url" id="linkUrl" placeholder="https://example.com" maxlength="200">
+                    <button id="addLink" class="btn-primary"><i class="fas fa-plus"></i> Add</button>
+                </div>
+                <div id="linksList" class="links-list"></div>
+            </section>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
